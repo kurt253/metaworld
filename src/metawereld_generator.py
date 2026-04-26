@@ -81,7 +81,12 @@ def burgerlijke_staat(age, deceased):
     return "ongehuwd"
 
 # ── 4. ADRESSEN ───────────────────────────────────────────────────────────────
-GEBOORTEPLAATSEN = [g[1] for g in GEMEENTEN]
+GEBOORTEPLAATSEN = [g[1] for g in GEMEENTEN] + [
+    # Europa (buiten België)
+    "Amsterdam", "Parijs", "Londen", "Berlijn", "Madrid",
+    # Buiten Europa
+    "Kinshasa", "Casablanca", "New York", "Nairobi", "Montréal",
+]
 
 def random_adres():
     pc, gem = random.choice(GEMEENTEN)
@@ -129,7 +134,7 @@ def maak_persoon(leeftijd_min, leeftijd_max, gender=None, familienaam=None,
     lname = familienaam or random.choice(FAMILIENAMEN)
     rrn   = maak_rrn(dob, g)
     dead  = is_deceased(age)
-    _max_days = max(0, min(age, 40)) * 365 + 364
+    _max_days = (TODAY - dob).days
     dd   = str(TODAY - timedelta(days=random.randint(0, _max_days))) if dead else None
     dp   = random.choice(GEBOORTEPLAATSEN) if dead else None
     bs   = burgerlijke_staat(age, dead)
@@ -155,6 +160,13 @@ def maak_persoon(leeftijd_min, leeftijd_max, gender=None, familienaam=None,
     }
 
 # ── 7. GEZINSSTRUCTUREN ───────────────────────────────────────────────────────
+def _min_kind_leeftijd_moeder(moeder):
+    """Minimumleeftijd van een kind zodat het vóór het overlijden van de moeder geboren is."""
+    if not moeder.get("overleden") or not moeder.get("overlijdensdatum"):
+        return 0
+    dood = date.fromisoformat(moeder["overlijdensdatum"])
+    return max(0, math.ceil((TODAY - dood).days / 365))
+
 def koppel_linken(p1, p2, bs):
     p1["partner_rrn"] = p2["rijksregisternummer"]; p2["partner_rrn"] = p1["rijksregisternummer"]
     p1["burgerlijkeStaat"] = bs; p2["burgerlijkeStaat"] = bs
@@ -179,9 +191,14 @@ def bouw_3gen(lname, gen):
     p2 = maak_persoon(p2_age, p2_age, g2, random.choice(FAMILIENAMEN), adrp, gid2, "partner")
     koppel_linken(p1, p2, "gehuwd"); kind_linken(p1, gp, gm); gen.extend([p1, p2])
     if AANTAL_GENERATIES < 3: return
+    moeder = p1 if g1 == "F" else p2
+    moeder_age = p1_age if g1 == "F" else p2_age
+    min_ka = _min_kind_leeftijd_moeder(moeder)
+    max_ka = max(0, min(moeder_age - 16, 25))
     n_kids = random.choices([0, 1, 2, 3], [10, 30, 40, 20])[0]
     for _ in range(n_kids):
-        ka = random.randint(0, max(0, min(p1_age - 18, 25)))
+        if min_ka > max_ka: break
+        ka = random.randint(min_ka, max_ka)
         k  = maak_persoon(ka, ka, None, lname, adrp, gid2, "kind"); kind_linken(k, p1, p2); gen.append(k)
 
 def bouw_2gen(lname, gen):
@@ -193,9 +210,14 @@ def bouw_2gen(lname, gen):
                       random.choice(FAMILIENAMEN) if random.random() < .5 else lname, adres, gid, "partner")
     koppel_linken(p1, p2, random.choices(["gehuwd", "wettelijk samenwonend"], [2, 1])[0])
     gen.extend([p1, p2])
+    moeder = p1 if g1 == "F" else p2
+    moeder_age = p1_age if g1 == "F" else p2_age
+    min_ka = _min_kind_leeftijd_moeder(moeder)
+    max_ka = max(0, min(moeder_age - 16, 30))
     n_kids = random.choices([0, 1, 2, 3, 4], [15, 25, 35, 18, 7])[0]
     for _ in range(n_kids):
-        ka = random.randint(0, max(0, min(p1_age - 18, 30)))
+        if min_ka > max_ka: break
+        ka = random.randint(min_ka, max_ka)
         k  = maak_persoon(ka, ka, None, lname, adres, gid, "kind"); kind_linken(k, p1, p2); gen.append(k)
 
 def bouw_eenouder(gen):
@@ -204,8 +226,11 @@ def bouw_eenouder(gen):
     parent = maak_persoon(p_age, p_age, g, lname, adres, gid, "referentiepersoon")
     parent["burgerlijkeStaat"] = random.choices(["gescheiden", "ongehuwd", "verweduwd"], [50, 30, 20])[0]
     gen.append(parent)
+    min_ka = _min_kind_leeftijd_moeder(parent) if g == "F" else 0
+    max_ka = max(0, min(p_age - 16, 20))
     for _ in range(random.choices([1, 2, 3], [50, 35, 15])[0]):
-        ka = random.randint(0, max(0, min(p_age - 18, 20)))
+        if min_ka > max_ka: break
+        ka = random.randint(min_ka, max_ka)
         k  = maak_persoon(ka, ka, None, lname, adres, gid, "kind"); kind_linken(k, parent, None); gen.append(k)
 
 def bouw_samengesteld(gen):
@@ -216,11 +241,19 @@ def bouw_samengesteld(gen):
     p1 = maak_persoon(a1, a1, g1, ln1, adres, gid, "referentiepersoon")
     p2 = maak_persoon(a2, a2, g2, ln2, adres, gid, "partner")
     koppel_linken(p1, p2, random.choices(["gehuwd", "wettelijk samenwonend"], [2, 1])[0]); gen.extend([p1, p2])
+    moeder1 = p1 if g1 == "F" else None
+    min_ka1 = _min_kind_leeftijd_moeder(moeder1) if moeder1 else 3
+    max_ka1 = max(3, min(a1 - 16, 22))
     for _ in range(random.randint(1, 2)):
-        ka = random.randint(3, max(3, min(a1 - 18, 22)))
+        if min_ka1 > max_ka1: break
+        ka = random.randint(min_ka1, max_ka1)
         k  = maak_persoon(ka, ka, None, ln1, adres, gid, "stiefkind"); kind_linken(k, p1, None); gen.append(k)
+    moeder2 = p2 if g2 == "F" else None
+    min_ka2 = _min_kind_leeftijd_moeder(moeder2) if moeder2 else 3
+    max_ka2 = max(3, min(a2 - 16, 22))
     for _ in range(random.randint(0, 2)):
-        ka = random.randint(3, max(3, min(a2 - 18, 22)))
+        if min_ka2 > max_ka2: break
+        ka = random.randint(min_ka2, max_ka2)
         k  = maak_persoon(ka, ka, None, ln2, adres, gid, "stiefkind"); kind_linken(k, p2, None); gen.append(k)
 
 def bouw_koppel(gen):

@@ -5,9 +5,9 @@ Vereisten: streamlit, plotly  (pip install streamlit plotly)
 """
 
 import json
+import pandas as pd
 import streamlit as st
 import plotly.graph_objects as go
-import plotly.express as px
 from collections import defaultdict, Counter
 from datetime import date
 from pathlib import Path
@@ -91,7 +91,8 @@ def laad_data(pad: str):
 with st.sidebar:
     st.markdown("## 🏙️ Metawereld")
     st.markdown("---")
-    json_pad = st.text_input("JSON-bestand", value="metawereld_bevolking.json")
+    _default_json = str(Path(__file__).resolve().parent.parent / "metawereld_bevolking.json")
+    json_pad = st.text_input("JSON-bestand", value=_default_json)
     if not Path(json_pad).exists():
         st.error(f"Bestand niet gevonden: `{json_pad}`")
         st.stop()
@@ -119,7 +120,7 @@ ages_l     = [b["leeftijd"] for b in levenden if b["leeftijd"] is not None]
 gem_leeftijd = round(sum(ages_l) / len(ages_l), 1) if ages_l else 0
 
 bs_teller  = Counter(b["burgerlijkeStaat"] for b in gefilterd)
-gem_teller = Counter(b["gemeente"] for b in gefilterd
+gem_teller = Counter(b["adres"]["gemeente"] for b in gefilterd
                      if b.get("adres") and b["adres"].get("gemeente"))
 pos_teller = Counter(b["gezinsPositie"] for b in gefilterd if b["gezinsPositie"])
 geb_teller = Counter(b["geboorteplaats"] for b in gefilterd)
@@ -415,23 +416,24 @@ ov1, ov2, ov3 = st.columns(3)
 
 with ov1:
     # Sterftekans per leeftijdsgroep
-    sterfband = defaultdict(lambda: {"totaal":0,"overl":0})
+    sterfband = defaultdict(lambda: {"totaal": 0, "overl": 0})
     for b in gefilterd:
         a = b.get("leeftijd")
-        dob = b.get("geboortedatum")
-        # Schat leeftijd voor overledenen
-        if a is None and dob:
-            from datetime import date as dt
-            try:
-                d = dt.fromisoformat(dob)
-                a = (dt.today()-d).days//365
-            except: a = None
-        if a is None: continue
-        for lo,hi in BANDEN_BS:
-            if lo<=a<=hi:
-                lb = LABELS_BS[BANDEN_BS.index((lo,hi))]
-                sterfband[lb]["totaal"]+=1
-                if b["overleden"]: sterfband[lb]["overl"]+=1
+        if a is None:
+            dob = b.get("geboortedatum")
+            if dob:
+                try:
+                    d = date.fromisoformat(dob)
+                    a = (date.today() - d).days // 365
+                except (ValueError, TypeError):
+                    a = None
+        if a is None:
+            continue
+        for i, (lo, hi) in enumerate(BANDEN_BS):
+            if lo <= a <= hi:
+                sterfband[LABELS_BS[i]]["totaal"] += 1
+                if b["overleden"]:
+                    sterfband[LABELS_BS[i]]["overl"] += 1
                 break
     kans = [round(sterfband[lb]["overl"]/max(sterfband[lb]["totaal"],1)*100,1) for lb in LABELS_BS]
     fig_ov = go.Figure(go.Bar(x=LABELS_BS, y=kans, marker_color=ROZE, opacity=0.85))
@@ -561,7 +563,6 @@ with p2:
 # ══════════════════════════════════════════════════════════════════════════════
 st.markdown('<div class="section-header">🔍 Gegevens preview</div>', unsafe_allow_html=True)
 n_preview = st.slider("Aantal rijen", 5, 100, 20)
-import pandas as pd
 df = pd.DataFrame([{
     "RRN"           : b["rijksregisternummer"],
     "Naam"          : f"{b['voornaam']} {b['familienaam']}",

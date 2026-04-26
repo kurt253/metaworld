@@ -1,7 +1,7 @@
 {
   "instellingen": {
     "totaal_personen": 500000,
-    "aantal_generaties": 4,
+    "aantal_generaties": 3,
     "seed": 42,
     "aanmaakdatum": "2026-04-07",
     "output_file": "metawereld_bevolking.json"

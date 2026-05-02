@@ -1,82 +1,324 @@
 {
   "instellingen": {
-    "totaal_personen": 500000,
-    "aantal_generaties": 3,
+    "totaal_personenRRN": 100000,
+    "totaal_personenBIS": 10000,
+    "aantal_generaties": 4,
     "seed": 42,
-    "aanmaakdatum": "2026-04-07",
+    "aanmaakdatum": "2026-04-08",
     "output_file": "metawereld_bevolking.json"
   },
-
   "bestanden": {
-    "voornamen_m":  "data/voornamen_m.json",
-    "voornamen_f":  "data/voornamen_f.json",
+    "voornamen_m": "data/voornamen_m.json",
+    "voornamen_f": "data/voornamen_f.json",
     "familienamen": "data/familienamen.json",
-    "straten":      "data/straten.json",
-    "gemeenten":    "data/gemeenten.json"
+    "straten": "data/straten.json",
+    "gemeenten": "data/gemeenten.json"
   },
-
   "leeftijdspyramide": [
-    {"min": 0,   "max": 4,   "mannen": 313944, "vrouwen": 298247},
-    {"min": 5,   "max": 9,   "mannen": 320832, "vrouwen": 305261},
-    {"min": 10,  "max": 14,  "mannen": 328780, "vrouwen": 312734},
-    {"min": 15,  "max": 19,  "mannen": 342188, "vrouwen": 325099},
-    {"min": 20,  "max": 24,  "mannen": 371208, "vrouwen": 352625},
-    {"min": 25,  "max": 29,  "mannen": 421827, "vrouwen": 404127},
-    {"min": 30,  "max": 34,  "mannen": 440684, "vrouwen": 423073},
-    {"min": 35,  "max": 39,  "mannen": 421530, "vrouwen": 409437},
-    {"min": 40,  "max": 44,  "mannen": 406803, "vrouwen": 397277},
-    {"min": 45,  "max": 49,  "mannen": 396143, "vrouwen": 393040},
-    {"min": 50,  "max": 54,  "mannen": 381178, "vrouwen": 382648},
-    {"min": 55,  "max": 59,  "mannen": 349793, "vrouwen": 353629},
-    {"min": 60,  "max": 64,  "mannen": 322498, "vrouwen": 331028},
-    {"min": 65,  "max": 69,  "mannen": 269440, "vrouwen": 285891},
-    {"min": 70,  "max": 74,  "mannen": 236148, "vrouwen": 258617},
-    {"min": 75,  "max": 79,  "mannen": 183756, "vrouwen": 212193},
-    {"min": 80,  "max": 84,  "mannen": 131007, "vrouwen": 168063},
-    {"min": 85,  "max": 89,  "mannen":  80481, "vrouwen": 116701},
-    {"min": 90,  "max": 94,  "mannen":  30979, "vrouwen":  56741},
-    {"min": 95,  "max": 99,  "mannen":   7248, "vrouwen":  17291},
-    {"min": 100, "max": 109, "mannen":   1555, "vrouwen":   5702}
+    {
+      "min": 0,
+      "max": 4,
+      "mannen": 313944,
+      "vrouwen": 298247
+    },
+    {
+      "min": 5,
+      "max": 9,
+      "mannen": 320832,
+      "vrouwen": 305261
+    },
+    {
+      "min": 10,
+      "max": 14,
+      "mannen": 328780,
+      "vrouwen": 312734
+    },
+    {
+      "min": 15,
+      "max": 19,
+      "mannen": 342188,
+      "vrouwen": 325099
+    },
+    {
+      "min": 20,
+      "max": 24,
+      "mannen": 371208,
+      "vrouwen": 352625
+    },
+    {
+      "min": 25,
+      "max": 29,
+      "mannen": 421827,
+      "vrouwen": 404127
+    },
+    {
+      "min": 30,
+      "max": 34,
+      "mannen": 440684,
+      "vrouwen": 423073
+    },
+    {
+      "min": 35,
+      "max": 39,
+      "mannen": 421530,
+      "vrouwen": 409437
+    },
+    {
+      "min": 40,
+      "max": 44,
+      "mannen": 406803,
+      "vrouwen": 397277
+    },
+    {
+      "min": 45,
+      "max": 49,
+      "mannen": 396143,
+      "vrouwen": 393040
+    },
+    {
+      "min": 50,
+      "max": 54,
+      "mannen": 381178,
+      "vrouwen": 382648
+    },
+    {
+      "min": 55,
+      "max": 59,
+      "mannen": 349793,
+      "vrouwen": 353629
+    },
+    {
+      "min": 60,
+      "max": 64,
+      "mannen": 322498,
+      "vrouwen": 331028
+    },
+    {
+      "min": 65,
+      "max": 69,
+      "mannen": 269440,
+      "vrouwen": 285891
+    },
+    {
+      "min": 70,
+      "max": 74,
+      "mannen": 236148,
+      "vrouwen": 258617
+    },
+    {
+      "min": 75,
+      "max": 79,
+      "mannen": 183756,
+      "vrouwen": 212193
+    },
+    {
+      "min": 80,
+      "max": 84,
+      "mannen": 131007,
+      "vrouwen": 168063
+    },
+    {
+      "min": 85,
+      "max": 89,
+      "mannen": 80481,
+      "vrouwen": 116701
+    },
+    {
+      "min": 90,
+      "max": 94,
+      "mannen": 30979,
+      "vrouwen": 56741
+    },
+    {
+      "min": 95,
+      "max": 99,
+      "mannen": 7248,
+      "vrouwen": 17291
+    },
+    {
+      "min": 100,
+      "max": 109,
+      "mannen": 1555,
+      "vrouwen": 5702
+    }
   ],
-
   "sterftekansen": [
-    {"min_leeftijd":  0, "max_leeftijd":  17, "kans": 0.002},
-    {"min_leeftijd": 18, "max_leeftijd":  39, "kans": 0.005},
-    {"min_leeftijd": 40, "max_leeftijd":  54, "kans": 0.020},
-    {"min_leeftijd": 55, "max_leeftijd":  64, "kans": 0.060},
-    {"min_leeftijd": 65, "max_leeftijd":  74, "kans": 0.130},
-    {"min_leeftijd": 75, "max_leeftijd":  84, "kans": 0.280},
-    {"min_leeftijd": 85, "max_leeftijd":  94, "kans": 0.520},
-    {"min_leeftijd": 95, "max_leeftijd": 109, "kans": 0.750}
+    {
+      "min_leeftijd": 0,
+      "max_leeftijd": 17,
+      "kans": 0.002
+    },
+    {
+      "min_leeftijd": 18,
+      "max_leeftijd": 39,
+      "kans": 0.005
+    },
+    {
+      "min_leeftijd": 40,
+      "max_leeftijd": 54,
+      "kans": 0.02
+    },
+    {
+      "min_leeftijd": 55,
+      "max_leeftijd": 64,
+      "kans": 0.06
+    },
+    {
+      "min_leeftijd": 65,
+      "max_leeftijd": 74,
+      "kans": 0.13
+    },
+    {
+      "min_leeftijd": 75,
+      "max_leeftijd": 84,
+      "kans": 0.28
+    },
+    {
+      "min_leeftijd": 85,
+      "max_leeftijd": 94,
+      "kans": 0.52
+    },
+    {
+      "min_leeftijd": 95,
+      "max_leeftijd": 109,
+      "kans": 0.75
+    }
   ],
-
   "burgerlijkeStaat": {
     "levend": [
-      {"max_leeftijd":  17, "opties": ["ongehuwd"],                                                              "gewichten": [100]},
-      {"max_leeftijd":  24, "opties": ["ongehuwd","gehuwd","wettelijk samenwonend"],                             "gewichten": [82,5,13]},
-      {"max_leeftijd":  34, "opties": ["ongehuwd","gehuwd","wettelijk samenwonend","gescheiden"],                "gewichten": [45,30,18,7]},
-      {"max_leeftijd":  49, "opties": ["ongehuwd","gehuwd","wettelijk samenwonend","gescheiden","verweduwd"],    "gewichten": [18,48,12,16,6]},
-      {"max_leeftijd":  64, "opties": ["ongehuwd","gehuwd","wettelijk samenwonend","gescheiden","verweduwd"],    "gewichten": [10,52,8,18,12]},
-      {"max_leeftijd": 999, "opties": ["ongehuwd","gehuwd","wettelijk samenwonend","gescheiden","verweduwd"],    "gewichten": [7,48,5,12,28]}
+      {
+        "max_leeftijd": 17,
+        "opties": [
+          "ongehuwd"
+        ],
+        "gewichten": [
+          100
+        ]
+      },
+      {
+        "max_leeftijd": 24,
+        "opties": [
+          "ongehuwd",
+          "gehuwd",
+          "wettelijk samenwonend"
+        ],
+        "gewichten": [
+          82,
+          5,
+          13
+        ]
+      },
+      {
+        "max_leeftijd": 34,
+        "opties": [
+          "ongehuwd",
+          "gehuwd",
+          "wettelijk samenwonend",
+          "gescheiden"
+        ],
+        "gewichten": [
+          45,
+          30,
+          18,
+          7
+        ]
+      },
+      {
+        "max_leeftijd": 49,
+        "opties": [
+          "ongehuwd",
+          "gehuwd",
+          "wettelijk samenwonend",
+          "gescheiden",
+          "verweduwd"
+        ],
+        "gewichten": [
+          18,
+          48,
+          12,
+          16,
+          6
+        ]
+      },
+      {
+        "max_leeftijd": 64,
+        "opties": [
+          "ongehuwd",
+          "gehuwd",
+          "wettelijk samenwonend",
+          "gescheiden",
+          "verweduwd"
+        ],
+        "gewichten": [
+          10,
+          52,
+          8,
+          18,
+          12
+        ]
+      },
+      {
+        "max_leeftijd": 999,
+        "opties": [
+          "ongehuwd",
+          "gehuwd",
+          "wettelijk samenwonend",
+          "gescheiden",
+          "verweduwd"
+        ],
+        "gewichten": [
+          7,
+          48,
+          5,
+          12,
+          28
+        ]
+      }
     ],
     "overleden": {
-      "opties":    ["gehuwd","ongehuwd","verweduwd","gescheiden"],
-      "gewichten": [40,20,25,15]
+      "opties": [
+        "gehuwd",
+        "ongehuwd",
+        "verweduwd",
+        "gescheiden"
+      ],
+      "gewichten": [
+        40,
+        20,
+        25,
+        15
+      ]
     }
   },
-
   "gezinstypen": [
-    {"type": "3gen",        "gewicht": 15},
-    {"type": "2gen",        "gewicht": 25},
-    {"type": "eenouder",    "gewicht": 10},
-    {"type": "samengesteld","gewicht":  7},
-    {"type": "koppel",      "gewicht": 18},
-    {"type": "single",      "gewicht": 25}
+    {
+      "type": "3gen",
+      "gewicht": 15
+    },
+    {
+      "type": "2gen",
+      "gewicht": 25
+    },
+    {
+      "type": "eenouder",
+      "gewicht": 10
+    },
+    {
+      "type": "samengesteld",
+      "gewicht": 7
+    },
+    {
+      "type": "koppel",
+      "gewicht": 18
+    },
+    {
+      "type": "single",
+      "gewicht": 25
+    }
   ],
-
   "bronnen": {
     "leeftijdspyramide": "https://statbel.fgov.be/nl/themas/bevolking/structuur-van-de-bevolking",
-    "burgerlijkeStaat":  "https://bestat.statbel.fgov.be/bestat/crosstable.xhtml?view=7ef37f09-4a96-4c4c-8d90-350d3dafb4ac",
-    "rijksregisterITs":  "https://www.ibz.rrn.fgov.be/nl/professioneel/rijksregister/onderrichtingen/lijst-van-de-informatietypes"
+    "burgerlijkeStaat": "https://bestat.statbel.fgov.be/bestat/crosstable.xhtml?view=7ef37f09-4a96-4c4c-8d90-350d3dafb4ac",
+    "rijksregisterITs": "https://www.ibz.rrn.fgov.be/nl/professioneel/rijksregister/onderrichtingen/lijst-van-de-informatietypes"
   }
 }

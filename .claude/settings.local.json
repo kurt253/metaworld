@@ -1,7 +1,15 @@
 {
   "permissions": {
     "allow": [
-      "Bash(conda info *)"
+      "Bash(conda info *)",
+      "Bash(python scripts/genereer_nummers.py)",
+      "Bash(python -c ' *)",
+      "Bash(python -c \"import streamlit, plotly, pandas; print\\('OK'\\)\")",
+      "Bash(python scripts/createSociety.py)",
+      "Bash(python -c \"import jupyter; print\\('ok'\\)\")",
+      "Bash(python -c \"import notebook; print\\('ok'\\)\")",
+      "Bash(python -c \"import nbformat; print\\('nbformat ok'\\)\")",
+      "Bash(jupyter nbconvert *)"
     ]
   }
 }
